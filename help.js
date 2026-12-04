@@ -1,0 +1,5 @@
+(function(){const B=document.currentScript.dataset.base||"";
+function find(q){q=q.toLowerCase().split(/\s+/).filter(Boolean);return HELP.map(h=>{const t=(h[1]+" "+h[2]+" "+h[3]).toLowerCase();let s=0;for(const w of q){if(h[1].toLowerCase().includes(w))s+=3;else if(t.includes(w))s+=1;else return null}return[s,h]}).filter(Boolean).sort((a,b)=>b[0]-a[0]).map(x=>x[1])}
+document.querySelectorAll("input[data-s]").forEach(i=>{const r=document.getElementById(i.dataset.s);const go=()=>{const v=i.value.trim();r.innerHTML=v?(find(v).slice(0,8).map(h=>`<a href="${B}${h[0]}">${h[1]}<br><small>${h[2]}</small></a>`).join("")||"<a>No results found</a>"):""};i.oninput=go;if(i.dataset.q){const q=new URLSearchParams(location.search).get("q");if(q){i.value=q;go()}}});
+const d=document.getElementById("bd");if(d&&matchMedia("(min-width:861px)").matches)d.open=true;
+const o=document.querySelector(".toc ol");if(o){document.querySelectorAll(".art h2").forEach((h,k)=>{h.id="s"+k;o.insertAdjacentHTML("beforeend",`<li><a href="#s${k}">${h.textContent.replace(/^\d+\.\s*/,"")}</a></li>`)});if(!matchMedia("(min-width:861px)").matches)o.parentNode.open=false}})();
